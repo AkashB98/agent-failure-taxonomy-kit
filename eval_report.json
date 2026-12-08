@@ -1,0 +1,77 @@
+{
+  "attribution": {
+    "clean_traces": 12,
+    "failed_traces": 48,
+    "measured_accuracy": 1.0,
+    "measured_misattributed_traces": 0,
+    "naive_accuracy": 0.4,
+    "naive_confusion_by_planted_stage": {
+      "planning": {
+        "planning": 0,
+        "retrieval": 1,
+        "state-tracking": 11,
+        "tool-use": 0
+      },
+      "retrieval": {
+        "planning": 0,
+        "retrieval": 0,
+        "state-tracking": 12,
+        "tool-use": 0
+      },
+      "state-tracking": {
+        "planning": 0,
+        "retrieval": 0,
+        "state-tracking": 12,
+        "tool-use": 0
+      },
+      "tool-use": {
+        "planning": 0,
+        "retrieval": 1,
+        "state-tracking": 11,
+        "tool-use": 0
+      }
+    },
+    "naive_misattributed_failed_traces": 36,
+    "naive_misattribution_rate_all": 0.6,
+    "naive_misattribution_rate_failed": 0.75,
+    "total_traces": 60
+  },
+  "cascade_signature": "downstream_symptom_of_upstream_failure",
+  "note": "Synthetic planted-failure traces; attribution is measured against the planted first failure, never read off the generator config at scoring time.",
+  "num_traces": 60,
+  "per_stage_failure_rates": {
+    "planning": {
+      "planted_failures": 12,
+      "share_of_all_traces": 0.2,
+      "share_of_failures": 0.25
+    },
+    "retrieval": {
+      "planted_failures": 12,
+      "share_of_all_traces": 0.2,
+      "share_of_failures": 0.25
+    },
+    "state-tracking": {
+      "planted_failures": 12,
+      "share_of_all_traces": 0.2,
+      "share_of_failures": 0.25
+    },
+    "tool-use": {
+      "planted_failures": 12,
+      "share_of_all_traces": 0.2,
+      "share_of_failures": 0.25
+    }
+  },
+  "root_signatures": {
+    "planning": "plan_omits_required_subgoal",
+    "retrieval": "retrieved_context_missing_key_fact",
+    "state-tracking": "tracked_state_contradicts_earlier_step",
+    "tool-use": "tool_called_with_wrong_arguments"
+  },
+  "seed": 42,
+  "stages": [
+    "planning",
+    "tool-use",
+    "retrieval",
+    "state-tracking"
+  ]
+}
